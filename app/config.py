@@ -1,8 +1,6 @@
 import os
 from dataclasses import dataclass
 
-from dotenv import load_dotenv
-
 
 def normalize_url(url: str) -> str:
     return url.strip("/")
@@ -15,8 +13,6 @@ class GitHubConfig:
 
 
 def get_github_config() -> GitHubConfig:
-    load_dotenv()
-
     url = normalize_url(os.getenv("GITHUB_URL") or "https://api.github.com")
     api_token = os.getenv("GITHUB_TOKEN") or ""
 

@@ -25,7 +25,7 @@ class Args(argparse.Namespace):
 
 
 def parse_args() -> Args:
-    app_name = os.environ.get("PY_APP_NAME")
+    app_name = os.getenv("PY_APP_NAME") or None
     parser = argparse.ArgumentParser(
         prog=app_name,
         description="Fetch a GitHub pull request by repo and number"
